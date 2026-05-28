@@ -97,7 +97,7 @@ export default function Preloader({ onFinish, fast = false }) {
           width: 500px;
           height: 500px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(194,210,75,0.07) 0%, transparent 70%);
           pointer-events: none;
         }
 
@@ -122,12 +122,12 @@ export default function Preloader({ onFinish, fast = false }) {
           font-weight: 700;
           font-size: 42px;
           text-transform: uppercase;
-          background: linear-gradient(120deg, #8B6914, #C9A84C, #FDEAA8, #C9A84C);
+          background: linear-gradient(120deg, #8FA622, #C2D24B, #D4E36A, #C2D24B);
           background-size: 300% 300%;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
-          animation: preGoldShift 4s ease infinite;
+          animation: preGreenShift 4s ease infinite;
           line-height: 1;
           will-change: transform, opacity;
           position: relative;
@@ -148,7 +148,7 @@ export default function Preloader({ onFinish, fast = false }) {
           font-size: 10px;
           letter-spacing: 6px;
           text-transform: uppercase;
-          color: rgba(201,168,76,0.45);
+          color: rgba(194,210,75,0.45);
           margin-top: 4px;
           will-change: transform, opacity;
         }
@@ -156,7 +156,7 @@ export default function Preloader({ onFinish, fast = false }) {
         .preloader-line {
           width: 60px;
           height: 1px;
-          background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+          background: linear-gradient(90deg, transparent, #C2D24B, transparent);
           margin-top: 28px;
           transform-origin: center;
           will-change: transform, opacity;
@@ -165,7 +165,7 @@ export default function Preloader({ onFinish, fast = false }) {
         .preloader-bar-wrap {
           width: 140px;
           height: 1.5px;
-          background: rgba(201,168,76,0.08);
+          background: rgba(194,210,75,0.08);
           margin-top: 22px;
           border-radius: 1px;
           overflow: hidden;
@@ -175,7 +175,7 @@ export default function Preloader({ onFinish, fast = false }) {
         .preloader-bar {
           height: 100%;
           width: 100%;
-          background: linear-gradient(90deg, #8B6914, #C9A84C, #FDEAA8);
+          background: linear-gradient(90deg, #8FA622, #C2D24B, #D4E36A);
           border-radius: 1px;
           transform-origin: left;
           will-change: transform;
@@ -195,11 +195,11 @@ export default function Preloader({ onFinish, fast = false }) {
         .preloader-particle {
           position: absolute;
           border-radius: 50%;
-          background: rgba(201,168,76,0.2);
+          background: rgba(194,210,75,0.2);
           pointer-events: none;
         }
 
-        @keyframes preGoldShift {
+        @keyframes preGreenShift {
           0%, 100% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
         }
@@ -244,8 +244,8 @@ export default function Preloader({ onFinish, fast = false }) {
                 ))}
 
                 <div className="preloader-inner">
-                    <img ref={logoRef} className="preloader-logo" src="/logo.png" alt="Puntos Cardinales Bienes Raíces" />
-                    <div ref={nameRef} className="preloader-name">Puntos Cardinales</div>
+                    <img ref={logoRef} className="preloader-logo" src="/logo.png" alt="Inmobiliaria Hughes" />
+                    <div ref={nameRef} className="preloader-name">Inmobiliaria Hughes</div>
                     <div ref={subRef} className="preloader-sub">Bienes Raíces</div>
                     <div ref={lineRef} className="preloader-line" />
                     <div ref={barWrapRef} className="preloader-bar-wrap">

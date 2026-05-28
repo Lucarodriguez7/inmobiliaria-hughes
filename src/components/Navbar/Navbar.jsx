@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-const WA = 'https://wa.me/5492945441507';
+/* MIGRACIÓN: WhatsApp actualizado a Inmobiliaria Hughes */
+const WA = 'https://wa.me/5492473505470';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '/' },
@@ -33,19 +34,19 @@ export default function Navbar() {
     <>
       <style>{`
         .cp-nav-bar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:22px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;}
-        .cp-nav-bar.scrolled{padding:14px 48px;background:rgba(5,5,8,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(201,168,76,0.08);}
+        .cp-nav-bar.scrolled{padding:14px 48px;background:rgba(5,5,8,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(194,210,75,0.08);}
         .cp-nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
         .cp-nav-logo-img{height:60px;width:auto;max-width:250px;object-fit:contain;}
         .cp-nav-links{display:flex;align-items:center;gap:36px;}
         .cp-nav-link{font-family:'Montserrat',sans-serif;font-weight:400;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;position:relative;transition:color .3s;padding:4px 0;}
-        .cp-nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:linear-gradient(90deg,#C9A84C,#FDEAA8);transition:width .3s;}
-        .cp-nav-link:hover{color:#C9A84C;}
+        .cp-nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:linear-gradient(90deg,#C2D24B,#D4E36A);transition:width .3s;}
+        .cp-nav-link:hover{color:#C2D24B;}
         .cp-nav-link:hover::after{width:100%;}
-        .cp-nav-cta{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 26px;background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;animation:goldShift 5s ease infinite;color:#0a0800;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+        .cp-nav-cta{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 26px;background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;animation:greenShift 5s ease infinite;color:#0a0800;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;overflow:hidden;transition:transform .25s,box-shadow .25s;}
         .cp-nav-cta::before{content:'';position:absolute;top:-60%;left:-120%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transform:skewX(-18deg);animation:shimmer 3.5s ease infinite;}
-        .cp-nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.4);}
+        .cp-nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(194,210,75,0.4);}
         .cp-nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:1002;}
-        .cp-nav-hamburger span{display:block;width:26px;height:1.5px;background:#C9A84C;transition:all .35s ease;transform-origin:center;}
+        .cp-nav-hamburger span{display:block;width:26px;height:1.5px;background:#C2D24B;transition:all .35s ease;transform-origin:center;}
         .cp-nav-hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px);}
         .cp-nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
         .cp-nav-hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px);}
@@ -58,18 +59,19 @@ export default function Navbar() {
         .cp-nav-mobile-link:nth-child(3){transition:all .4s ease .15s;}
         .cp-nav-mobile-link:nth-child(4){transition:all .4s ease .2s;}
         .cp-nav-mobile-link:nth-child(5){transition:all .4s ease .25s;}
-        .cp-nav-mobile-link:hover{color:#C9A84C;}
+        .cp-nav-mobile-link:hover{color:#C2D24B;}
         .cp-nav-mobile-cta{margin-top:32px;opacity:0;transform:translateY(20px);}
         .cp-nav-mobile-overlay.open .cp-nav-mobile-cta{opacity:1;transform:translateY(0);transition:all .4s ease .35s;}
-        .cp-nav-mobile-divider{width:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);margin:20px 0;}
-        @keyframes goldShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .cp-nav-mobile-divider{width:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,210,75,0.3),transparent);margin:20px 0;}
+        @keyframes greenShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
         @keyframes shimmer{0%{left:-120%}60%,100%{left:160%}}
         @media(max-width:900px){.cp-nav-bar{padding:16px 20px;}.cp-nav-bar.scrolled{padding:12px 20px;}.cp-nav-links{display:none;}.cp-nav-hamburger{display:flex;}}
       `}</style>
 
       <header className={`cp-nav-bar${scrolled ? ' scrolled' : ''}`}>
         <Link to="/" className="cp-nav-logo">
-          <img src="/logo.png" alt="Puntos Cardinales Bienes Raíces" className="cp-nav-logo-img" />
+          {/* MIGRACIÓN: alt actualizado a Inmobiliaria Hughes */}
+          <img src="/logo.png" alt="Inmobiliaria Hughes" className="cp-nav-logo-img" />
         </Link>
 
         <nav className="cp-nav-links">

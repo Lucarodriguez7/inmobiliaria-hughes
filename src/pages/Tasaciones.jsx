@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WA = 'https://wa.me/5492945441507';
+const WA = 'https://wa.me/5492473505470';
 
 const MOTIVOS = [
     { id: 'vender', label: 'Vender', desc: 'Quiero tasar para poner en venta', icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke="currentColor" strokeWidth="1.5" /><path d="M9 22V12h6v10" stroke="currentColor" strokeWidth="1.5" /></svg> },
@@ -38,31 +38,31 @@ const CSS = `
 
 /* Hero */
 .tas-hero{text-align:center;padding:60px 0 80px;}
-.tas-hero-label{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid rgba(201,168,76,0.2);border-radius:40px;margin-bottom:28px;font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,168,76,0.7);}
-.tas-hero-label-dot{width:6px;height:6px;border-radius:50%;background:#C9A84C;box-shadow:0 0 8px rgba(201,168,76,0.6);}
+.tas-hero-label{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid rgba(194,210,75,0.2);border-radius:40px;margin-bottom:28px;font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(194,210,75,0.7);}
+.tas-hero-label-dot{width:6px;height:6px;border-radius:50%;background:#C2D24B;box-shadow:0 0 8px rgba(194,210,75,0.6);}
 .tas-hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px;}
-.tas-hero h1 .gt{background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:tGold 5s ease infinite;}
+.tas-hero h1 .gt{background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:tGold 5s ease infinite;}
 .tas-hero p{font-size:15px;font-weight:300;color:rgba(255,255,255,0.45);max-width:560px;margin:0 auto;line-height:1.85;}
 
 /* Benefits */
 .tas-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:80px;}
-.tas-benefit{padding:28px 24px;background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.08);border-radius:12px;transition:all .3s;}
-.tas-benefit:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-4px);}
-.tas-benefit-ico{width:44px;height:44px;border:1px solid rgba(201,168,76,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:#C9A84C;}
+.tas-benefit{padding:28px 24px;background:rgba(255,255,255,0.02);border:1px solid rgba(194,210,75,0.08);border-radius:12px;transition:all .3s;}
+.tas-benefit:hover{border-color:rgba(194,210,75,0.25);transform:translateY(-4px);}
+.tas-benefit-ico{width:44px;height:44px;border:1px solid rgba(194,210,75,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:#C2D24B;}
 .tas-benefit h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:8px;}
 .tas-benefit p{font-size:12px;font-weight:300;color:rgba(255,255,255,0.4);line-height:1.7;}
 
 /* Form wrapper */
-.tas-form-wrap{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);border-radius:20px;padding:48px;position:relative;overflow:hidden;}
-.tas-form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);opacity:.3;}
+.tas-form-wrap{background:rgba(255,255,255,0.02);border:1px solid rgba(194,210,75,0.1);border-radius:20px;padding:48px;position:relative;overflow:hidden;}
+.tas-form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#C2D24B,transparent);opacity:.3;}
 
 /* Progress */
 .tas-progress{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;}
 .tas-progress-step{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:rgba(255,255,255,0.25);transition:all .4s;}
-.tas-progress-step.active{border-color:#C9A84C;color:#C9A84C;background:rgba(201,168,76,0.1);}
-.tas-progress-step.done{border-color:#C9A84C;background:#C9A84C;color:#0a0800;}
+.tas-progress-step.active{border-color:#C2D24B;color:#C2D24B;background:rgba(194,210,75,0.1);}
+.tas-progress-step.done{border-color:#C2D24B;background:#C2D24B;color:#0a0800;}
 .tas-progress-line{width:40px;height:1px;background:rgba(255,255,255,0.08);transition:background .4s;}
-.tas-progress-line.done{background:#C9A84C;}
+.tas-progress-line.done{background:#C2D24B;}
 
 /* Step content */
 .tas-step{display:none;flex-direction:column;align-items:center;}
@@ -73,10 +73,10 @@ const CSS = `
 /* Option cards */
 .tas-options{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:36px;}
 .tas-option{padding:24px 28px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);border-radius:14px;cursor:pointer;transition:all .3s;text-align:center;min-width:160px;flex:1;max-width:220px;user-select:none;}
-.tas-option:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.03);}
-.tas-option.selected{border-color:#C9A84C;background:rgba(201,168,76,0.08);box-shadow:0 0 20px rgba(201,168,76,0.1);}
+.tas-option:hover{border-color:rgba(194,210,75,0.3);background:rgba(194,210,75,0.03);}
+.tas-option.selected{border-color:#C2D24B;background:rgba(194,210,75,0.08);box-shadow:0 0 20px rgba(194,210,75,0.1);}
 .tas-option-ico{color:rgba(255,255,255,0.35);margin-bottom:12px;transition:color .3s;display:flex;justify-content:center;}
-.tas-option.selected .tas-option-ico{color:#C9A84C;}
+.tas-option.selected .tas-option-ico{color:#C2D24B;}
 .tas-option-label{font-size:14px;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:4px;transition:color .3s;}
 .tas-option.selected .tas-option-label{color:#fff;}
 .tas-option-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,0.3);}
@@ -84,10 +84,10 @@ const CSS = `
 /* Type grid */
 .tas-types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px;width:100%;max-width:550px;}
 .tas-type{padding:22px 16px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);border-radius:12px;cursor:pointer;transition:all .3s;text-align:center;user-select:none;}
-.tas-type:hover{border-color:rgba(201,168,76,0.3);}
-.tas-type.selected{border-color:#C9A84C;background:rgba(201,168,76,0.08);}
+.tas-type:hover{border-color:rgba(194,210,75,0.3);}
+.tas-type.selected{border-color:#C2D24B;background:rgba(194,210,75,0.08);}
 .tas-type-ico{color:rgba(255,255,255,0.3);margin-bottom:8px;display:flex;justify-content:center;transition:color .3s;}
-.tas-type.selected .tas-type-ico{color:#C9A84C;}
+.tas-type.selected .tas-type-ico{color:#C2D24B;}
 .tas-type-label{font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);transition:color .3s;}
 .tas-type.selected .tas-type-label{color:#fff;}
 
@@ -97,7 +97,7 @@ const CSS = `
 .tas-char-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);}
 .tas-char-input{padding:14px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;outline:none;transition:border-color .3s;}
 .tas-char-input::placeholder{color:rgba(255,255,255,0.2);}
-.tas-char-input:focus{border-color:rgba(201,168,76,0.4);}
+.tas-char-input:focus{border-color:rgba(194,210,75,0.4);}
 
 /* Contact form */
 .tas-contact{display:flex;flex-direction:column;gap:16px;width:100%;max-width:500px;margin-bottom:36px;}
@@ -105,16 +105,16 @@ const CSS = `
 
 /* Navigation */
 .tas-nav{display:flex;gap:14px;justify-content:center;}
-.tas-btn-next{padding:14px 40px;background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;animation:tGold 5s ease infinite;border:none;border-radius:10px;color:#0a0800;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.tas-btn-next{padding:14px 40px;background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;animation:tGold 5s ease infinite;border:none;border-radius:10px;color:#0a0800;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
 .tas-btn-next::before{content:'';position:absolute;top:-60%;left:-120%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transform:skewX(-18deg);animation:tShimmer 3.5s ease infinite;}
-.tas-btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,0.4);}
+.tas-btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(194,210,75,0.4);}
 .tas-btn-next:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
 .tas-btn-back{padding:14px 32px;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.45);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
-.tas-btn-back:hover{border-color:rgba(201,168,76,0.3);color:#C9A84C;}
+.tas-btn-back:hover{border-color:rgba(194,210,75,0.3);color:#C2D24B;}
 
 /* Success */
 .tas-success{text-align:center;padding:20px 0;}
-.tas-success-check{width:72px;height:72px;border-radius:50%;background:rgba(201,168,76,0.1);border:2px solid #C9A84C;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+.tas-success-check{width:72px;height:72px;border-radius:50%;background:rgba(194,210,75,0.1);border:2px solid #C2D24B;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
 .tas-success h3{font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;}
 .tas-success p{font-size:14px;font-weight:300;color:rgba(255,255,255,0.45);max-width:400px;margin:0 auto 28px;line-height:1.7;}
 .tas-success-wa{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .25s;text-decoration:none;}
@@ -231,7 +231,7 @@ export default function Tasaciones() {
                 <div className="tas-hero" ref={heroRef}>
 
                     <h1>Tasá tu propiedad<br /><span className="gt">de forma gratuita</span></h1>
-                    <p>Completá el formulario y recibí una tasación profesional basada en datos reales del mercado de la Patagonia Argentina. Sin compromiso, sin costo.</p>
+                    <p>Completá el formulario y recibí una tasación profesional basada en datos reales del mercado de Hughes, Santa Fe. Sin compromiso, sin costo.</p>
                 </div>
 
                 {/* Benefits */}
@@ -341,7 +341,7 @@ export default function Tasaciones() {
                                         </div>
                                         <div className="tas-char-group">
                                             <label className="tas-char-label">Dirección de la propiedad *</label>
-                                            <input className="tas-char-input" placeholder="Calle, número, barrio, la Patagonia Argentina" value={contact.direccion} onChange={e => setContact({ ...contact, direccion: e.target.value })} />
+                                            <input className="tas-char-input" placeholder="Calle, número, barrio, Hughes, Santa Fe" value={contact.direccion} onChange={e => setContact({ ...contact, direccion: e.target.value })} />
                                         </div>
                                         <div className="tas-char-group">
                                             <label className="tas-char-label">Mensaje adicional</label>
@@ -363,7 +363,7 @@ export default function Tasaciones() {
                         /* Success */
                         <div className="tas-success" ref={stepRef}>
                             <div className="tas-success-check">
-                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 16l5 5 11-11" stroke="#C9A84C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 16l5 5 11-11" stroke="#C2D24B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                             </div>
                             <h3>Tasación solicitada</h3>
                             <p>Tu solicitud fue registrada. Podés enviarnos los datos directamente por WhatsApp para que te contactemos de inmediato.</p>

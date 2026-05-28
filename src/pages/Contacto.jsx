@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
-const WA = 'https://wa.me/5492945441507';
-const IG = 'https://www.instagram.com/Puntos Cardinalespropiedades';
+const WA = 'https://wa.me/5492473505470';
+const IG = 'https://www.instagram.com/inmobiliariahughes';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
@@ -11,10 +11,10 @@ const CSS = `
 
 /* Header */
 .ct-header{text-align:center;padding:60px 0 64px;}
-.ct-header-label{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid rgba(201,168,76,0.2);border-radius:40px;margin-bottom:24px;font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,168,76,0.7);}
-.ct-header-dot{width:6px;height:6px;border-radius:50%;background:#C9A84C;box-shadow:0 0 8px rgba(201,168,76,0.6);}
+.ct-header-label{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid rgba(194,210,75,0.2);border-radius:40px;margin-bottom:24px;font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(194,210,75,0.7);}
+.ct-header-dot{width:6px;height:6px;border-radius:50%;background:#C2D24B;box-shadow:0 0 8px rgba(194,210,75,0.6);}
 .ct-header h1{font-size:clamp(28px,4.5vw,48px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px;}
-.ct-header h1 .gt{background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:ctGold 5s ease infinite;}
+.ct-header h1 .gt{background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:ctGold 5s ease infinite;}
 .ct-header p{font-size:15px;font-weight:300;color:rgba(255,255,255,0.45);max-width:480px;margin:0 auto;line-height:1.8;}
 
 /* Layout */
@@ -22,41 +22,41 @@ const CSS = `
 
 /* Contact info */
 .ct-info{display:flex;flex-direction:column;gap:24px;}
-.ct-card{padding:28px;background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.08);border-radius:14px;transition:all .3s;display:flex;align-items:flex-start;gap:18px;text-decoration:none;cursor:pointer;}
-.ct-card:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,0.3);}
+.ct-card{padding:28px;background:rgba(255,255,255,0.02);border:1px solid rgba(194,210,75,0.08);border-radius:14px;transition:all .3s;display:flex;align-items:flex-start;gap:18px;text-decoration:none;cursor:pointer;}
+.ct-card:hover{border-color:rgba(194,210,75,0.25);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,0.3);}
 .ct-card-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;}
 .ct-card-ico-wa{background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.2);}
 .ct-card:hover .ct-card-ico-wa{background:rgba(37,211,102,0.2);}
-.ct-card-ico-phone{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.15);}
-.ct-card:hover .ct-card-ico-phone{background:rgba(201,168,76,0.15);}
+.ct-card-ico-phone{background:rgba(194,210,75,0.08);border:1px solid rgba(194,210,75,0.15);}
+.ct-card:hover .ct-card-ico-phone{background:rgba(194,210,75,0.15);}
 .ct-card-ico-ig{background:rgba(225,48,108,0.08);border:1px solid rgba(225,48,108,0.15);}
 .ct-card:hover .ct-card-ico-ig{background:rgba(225,48,108,0.15);}
-.ct-card-ico-loc{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.15);}
+.ct-card-ico-loc{background:rgba(194,210,75,0.08);border:1px solid rgba(194,210,75,0.15);}
 .ct-card-body h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
 .ct-card-body p{font-size:12px;font-weight:300;color:rgba(255,255,255,0.4);line-height:1.6;}
 .ct-card-body span{font-size:13px;font-weight:500;color:rgba(255,255,255,0.6);}
 
 /* Form */
-.ct-form-wrap{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);border-radius:18px;padding:36px 32px;}
+.ct-form-wrap{background:rgba(255,255,255,0.02);border:1px solid rgba(194,210,75,0.1);border-radius:18px;padding:36px 32px;}
 .ct-form-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;}
 .ct-form-sub{font-size:12px;font-weight:300;color:rgba(255,255,255,0.35);margin-bottom:28px;}
 .ct-form-group{margin-bottom:18px;}
 .ct-form-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:6px;display:block;}
 .ct-form-input{width:100%;padding:14px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;outline:none;transition:border-color .3s;resize:none;}
 .ct-form-input::placeholder{color:rgba(255,255,255,0.2);}
-.ct-form-input:focus{border-color:rgba(201,168,76,0.4);}
+.ct-form-input:focus{border-color:rgba(194,210,75,0.4);}
 .ct-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.ct-form-submit{width:100%;padding:15px;background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;animation:ctGold 5s ease infinite;border:none;border-radius:10px;color:#0a0800;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:8px;position:relative;overflow:hidden;}
+.ct-form-submit{width:100%;padding:15px;background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;animation:ctGold 5s ease infinite;border:none;border-radius:10px;color:#0a0800;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:8px;position:relative;overflow:hidden;}
 .ct-form-submit::before{content:'';position:absolute;top:-60%;left:-120%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transform:skewX(-18deg);animation:ctShimmer 3.5s ease infinite;}
-.ct-form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,0.4);}
+.ct-form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(194,210,75,0.4);}
 
 /* Map */
-.ct-map-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(201,168,76,0.1);height:320px;}
+.ct-map-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(194,210,75,0.1);height:320px;}
 .ct-map-wrap iframe{width:100%;height:100%;border:none;}
-.ct-map-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,0.5);margin-bottom:10px;text-align:center;}
+.ct-map-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(194,210,75,0.5);margin-bottom:10px;text-align:center;}
 
 /* Divider */
-.ct-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);margin:0 auto 48px;}
+.ct-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,210,75,0.3),transparent);margin:0 auto 48px;}
 
 @keyframes ctGold{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes ctShimmer{0%{left:-120%}60%,100%{left:160%}}
@@ -125,19 +125,19 @@ export default function Contacto() {
                             </div>
                             <div className="ct-card-body">
                                 <h3>WhatsApp</h3>
-                                <span>+54 9 2945 441507</span>
+                                <span>+54 9 2473 50-5470</span>
                                 <p>Respuesta inmediata. Escribinos y te atendemos al instante.</p>
                             </div>
                         </a>
 
-                        <a href="tel:+5492945441507" className="ct-card">
+                        <a href="tel:+5492473505470" className="ct-card">
                             <div className="ct-card-ico ct-card-ico-phone">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" /></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2D24B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" /></svg>
                             </div>
                             <div className="ct-card-body">
                                 <h3>Teléfono</h3>
-                                <span>+54 9 2945 441507</span>
-                                <p>Llamanos de lunes a sábados de 9 a 18hs.</p>
+                                <span>+54 9 2473 50-5470</span>
+                                <p>Llamanos de lunes a viernes de 9 a 20hs.</p>
                             </div>
                         </a>
 
@@ -147,21 +147,19 @@ export default function Contacto() {
                             </div>
                             <div className="ct-card-body">
                                 <h3>Instagram</h3>
-                                <span>@Puntos Cardinalespropiedades</span>
+                                <span>@inmobiliariahughes</span>
                                 <p>Seguinos para ver las últimas propiedades y novedades.</p>
                             </div>
                         </a>
 
                         <div className="ct-card" style={{ cursor: 'default' }}>
                             <div className="ct-card-ico ct-card-ico-loc">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2D24B" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
                             </div>
                             <div className="ct-card-body">
                                 <h3>Ubicación</h3>
-                                <span>Gandhi 3800, Parque Camet</span>
-                                <p>la Patagonia Argentina, Argentina</p>
-                                <span style={{ fontSize: 12, marginTop: 8, display: 'block' }}>Av. Jara 599 esq. Ituzaingó</span>
-                                <p>la Patagonia Argentina, Argentina</p>
+                                <span>Rivadavia 180</span>
+                                <p>Hughes, Santa Fe, Argentina</p>
                             </div>
                         </div>
                     </div>
@@ -198,7 +196,7 @@ export default function Contacto() {
                 <div className="ct-divider" />
                 <div className="ct-map-label">Nuestra ubicación</div>
                 <div className="ct-map-wrap">
-                    <iframe src="https://maps.google.com/maps?q=Gandhi+3800,+Mar+del+Plata,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed" allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Gandhi 3800, la Patagonia Argentina, Argentina" />
+                    <iframe src="https://maps.google.com/maps?q=Rivadavia+180,+Hughes,+Santa+Fe,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed" allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Gandhi 3800, Hughes, Santa Fe, Argentina" />
                 </div>
             </div>
         </div>

@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 
 import { supabase } from '../lib/supabaseClient';
+import { MOCK_PROPERTIES } from '../lib/mockData';
 
-const WA = 'https://wa.me/5492945441507';
+const WA = 'https://wa.me/5492473505470';
 
 /* ─────────────────────────────────────────────
    CSS
@@ -14,7 +15,7 @@ const CSS = `
 .pd-page{min-height:100vh;background:#050508;font-family:'Montserrat',sans-serif;padding-top:100px;padding-bottom:80px;}
 .pd-inner{max-width:1320px;margin:0 auto;padding:0 40px;}
 .pd-back{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;transition:all .3s;margin-bottom:32px;}
-.pd-back:hover{border-color:rgba(201,168,76,0.3);color:#C9A84C;}
+.pd-back:hover{border-color:rgba(194,210,75,0.3);color:#C2D24B;}
 
 /* Gallery */
 .pd-gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:320px 160px;gap:8px;border-radius:14px;overflow:hidden;margin-bottom:40px;}
@@ -30,30 +31,30 @@ const CSS = `
 .pd-lb-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 80px;}
 .pd-lb-overlay.open{display:flex;}
 .pd-lb-close{position:absolute;top:24px;right:24px;width:50px;height:50px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;z-index:3;}
-.pd-lb-close:hover{background:rgba(201,168,76,0.2);border-color:rgba(201,168,76,0.5);}
+.pd-lb-close:hover{background:rgba(194,210,75,0.2);border-color:rgba(194,210,75,0.5);}
 .pd-lb-counter{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:2px;z-index:3;}
 .pd-lb-img-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;max-height:100%;overflow:hidden;}
 .pd-lb-img-wrap img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,0.5);display:block;}
 .pd-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;z-index:3;}
-.pd-lb-nav:hover{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.4);}
+.pd-lb-nav:hover{background:rgba(194,210,75,0.15);border-color:rgba(194,210,75,0.4);}
 .pd-lb-prev{left:24px;}
 .pd-lb-next{right:24px;}
 .pd-lb-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3;}
 .pd-lb-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.15);border:none;cursor:pointer;padding:0;transition:all .25s;}
-.pd-lb-dot.active{background:#C9A84C;box-shadow:0 0 10px rgba(201,168,76,0.5);transform:scale(1.2);}
+.pd-lb-dot.active{background:#C2D24B;box-shadow:0 0 10px rgba(194,210,75,0.5);transform:scale(1.2);}
 
 /* Layout */
 .pd-layout{display:grid;grid-template-columns:1fr 360px;gap:48px;}
 .pd-tags{display:flex;gap:8px;margin-bottom:16px;}
 .pd-tag{padding:5px 14px;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:5px;}
-.pd-tag-op{background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8);background-size:200%;animation:pdGold 4s ease infinite;color:#0a0800;}
+.pd-tag-op{background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A);background-size:200%;animation:pdGold 4s ease infinite;color:#0a0800;}
 .pd-tag-tipo{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);}
-.pd-price{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;margin-bottom:8px;background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pdGold 5s ease infinite;}
+.pd-price{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;margin-bottom:8px;background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pdGold 5s ease infinite;}
 .pd-title{font-size:clamp(20px,2.5vw,28px);font-weight:700;color:#fff;margin-bottom:6px;}
 .pd-location{font-size:13px;font-weight:300;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:6px;margin-bottom:32px;}
 .pd-chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:36px;}
-.pd-char{padding:18px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.08);border-radius:10px;text-align:center;transition:border-color .3s;}
-.pd-char:hover{border-color:rgba(201,168,76,0.25);}
+.pd-char{padding:18px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(194,210,75,0.08);border-radius:10px;text-align:center;transition:border-color .3s;}
+.pd-char:hover{border-color:rgba(194,210,75,0.25);}
 .pd-char-val{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;}
 .pd-char-label{font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
 .pd-details{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:36px;}
@@ -64,23 +65,23 @@ const CSS = `
 .pd-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.9;margin-bottom:48px;}
 .pd-maps-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:18px;}
 .pd-maps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
-.pd-map-wrap{border-radius:12px;overflow:hidden;border:1px solid rgba(201,168,76,0.1);height:300px;}
+.pd-map-wrap{border-radius:12px;overflow:hidden;border:1px solid rgba(194,210,75,0.1);height:300px;}
 .pd-map-wrap iframe{width:100%;height:100%;border:none;}
-.pd-map-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,0.5);margin-bottom:8px;}
+.pd-map-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(194,210,75,0.5);margin-bottom:8px;}
 .pd-similar-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:20px;}
 .pd-similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.pd-sim-card{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.08);border-radius:10px;overflow:hidden;transition:all .4s;text-decoration:none;display:block;}
-.pd-sim-card:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-4px);}
+.pd-sim-card{background:rgba(255,255,255,0.02);border:1px solid rgba(194,210,75,0.08);border-radius:10px;overflow:hidden;transition:all .4s;text-decoration:none;display:block;}
+.pd-sim-card:hover{border-color:rgba(194,210,75,0.25);transform:translateY(-4px);}
 .pd-sim-img{height:160px;overflow:hidden;}
 .pd-sim-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
 .pd-sim-card:hover .pd-sim-img img{transform:scale(1.05);}
 .pd-sim-body{padding:16px 18px;}
-.pd-sim-price{font-size:16px;font-weight:800;background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pdGold 5s ease infinite;margin-bottom:4px;}
+.pd-sim-price{font-size:16px;font-weight:800;background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pdGold 5s ease infinite;margin-bottom:4px;}
 .pd-sim-name{font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pd-sim-zona{font-size:10px;font-weight:300;color:rgba(255,255,255,0.35);}
 
 /* Contact */
-.pd-contact{position:sticky;top:110px;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.12);border-radius:14px;padding:28px 24px;align-self:start;}
+.pd-contact{position:sticky;top:110px;background:rgba(255,255,255,0.03);border:1px solid rgba(194,210,75,0.12);border-radius:14px;padding:28px 24px;align-self:start;}
 .pd-contact-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;}
 .pd-contact-sub{font-size:12px;font-weight:300;color:rgba(255,255,255,0.4);margin-bottom:24px;line-height:1.6;}
 .pd-contact-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:10px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .25s;text-decoration:none;margin-bottom:20px;}
@@ -91,9 +92,9 @@ const CSS = `
 .pd-form-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:6px;display:block;}
 .pd-form-input{width:100%;padding:12px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;outline:none;transition:border-color .3s;resize:none;}
 .pd-form-input::placeholder{color:rgba(255,255,255,0.2);}
-.pd-form-input:focus{border-color:rgba(201,168,76,0.4);}
-.pd-form-submit{width:100%;padding:13px;background:linear-gradient(120deg,#8B6914,#C9A84C,#FDEAA8,#C9A84C);background-size:300% 300%;animation:pdGold 5s ease infinite;border:none;border-radius:8px;color:#0a0800;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:6px;}
-.pd-form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.35);}
+.pd-form-input:focus{border-color:rgba(194,210,75,0.4);}
+.pd-form-submit{width:100%;padding:13px;background:linear-gradient(120deg,#8FA622,#C2D24B,#D4E36A,#C2D24B);background-size:300% 300%;animation:pdGold 5s ease infinite;border:none;border-radius:8px;color:#0a0800;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:6px;}
+.pd-form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(194,210,75,0.35);}
 
 @keyframes pdGold{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
@@ -137,11 +138,18 @@ export default function PropertyDetail() {
     useEffect(() => {
         const load = async () => {
             setLoading(true);
-            const { data } = await supabase
-                .from('properties')
-                .select('*')
-                .eq('id', id)
-                .single();
+            const mockProp = MOCK_PROPERTIES.find(p => p.id === id);
+            let data = null;
+            if (mockProp) {
+                data = mockProp;
+            } else {
+                const { data: dbData } = await supabase
+                    .from('properties')
+                    .select('*')
+                    .eq('id', id)
+                    .single();
+                data = dbData;
+            }
             setProp(data);
             if (data) {
                 const { data: sim } = await supabase
@@ -151,7 +159,8 @@ export default function PropertyDetail() {
                     .neq('id', id)
                     .or(`tipo.eq.${data.tipo},zona.eq.${data.zona}`)
                     .limit(3);
-                setSimilar(sim || []);
+                const mockSim = MOCK_PROPERTIES.filter(p => p.id !== id && (p.tipo === data.tipo || p.zona === data.zona));
+                setSimilar([...(sim || []), ...mockSim].slice(0, 3));
             }
             setLoading(false);
         };
@@ -247,7 +256,7 @@ export default function PropertyDetail() {
                             <h1 className="pd-title">{prop.titulo}</h1>
                             <div className="pd-location">
                                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1a3.5 3.5 0 00-3.5 3.5C2.5 7.5 6 11 6 11s3.5-3.5 3.5-6.5A3.5 3.5 0 006 1zm0 4.5a1 1 0 110-2 1 1 0 010 2z" fill="rgba(255,255,255,0.35)" /></svg>
-                                {prop.direccion}, {prop.zona}, la Patagonia Argentina
+                                {prop.direccion}, {prop.zona}, Hughes, Santa Fe
                             </div>
                             <div className="pd-chars">
                                 {prop.m2_cubiertos > 0 && <div className="pd-char"><div className="pd-char-val">{prop.m2_cubiertos}</div><div className="pd-char-label">m² cubiertos</div></div>}
@@ -281,7 +290,7 @@ export default function PropertyDetail() {
                                             <div className="pd-sim-body">
                                                 <div className="pd-sim-price">{s.moneda === 'USD' ? `USD ${s.precio.toLocaleString('es-AR')}` : `$${s.precio.toLocaleString('es-AR')}/mes`}</div>
                                                 <div className="pd-sim-name">{s.titulo}</div>
-                                                <div className="pd-sim-zona">{s.zona}, la Patagonia Argentina</div>
+                                                <div className="pd-sim-zona">{s.zona}, Hughes, Santa Fe</div>
                                             </div>
                                         </Link>
                                     ))}
